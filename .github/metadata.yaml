@@ -9,4 +9,4 @@ homepage: "https://rule.codes"
 readme:
   family: E
 embedded-target: WHATWG DOM
-layer: standards
+class: standard
