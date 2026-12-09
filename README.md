@@ -1,6 +1,6 @@
 # whatwg-dom
 
-Use this package when you need the names the WHATWG DOM Living Standard gives to things a page reports: `WHATWG.DOM.Event` is an event's type by name, and `WHATWG.DOM.Checkedness` is whether a checkbox or radio button is checked. It holds no bridge to a browser. Code that changes a page's DOM from WebAssembly is swift-html's `HTML DOM`.
+Use this package when you need the names the WHATWG DOM Living Standard gives to things a page reports: `WHATWG.DOM.Event` is an event's type by name, and `WHATWG.DOM.Checkedness` is whether a checkbox or radio button is checked. It holds no bridge to a browser. Code that changes a page's DOM from WebAssembly is html's `HTML DOM`.
 
 ## Laws
 
