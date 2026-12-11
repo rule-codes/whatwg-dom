@@ -1,5 +1,5 @@
 public import WHATWG
 
 extension WHATWG {
-    public enum DOM {}
+    @frozen public enum DOM {}
 }
