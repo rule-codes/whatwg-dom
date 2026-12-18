@@ -11,5 +11,17 @@ extension `WHATWG.DOM.Checkedness Tests` {
             #expect(WHATWG.DOM.Checkedness.checked != .unchecked)
             #expect(WHATWG.DOM.Checkedness.checked == .checked)
         }
+
+        @Test
+        func `an indeterminate checkbox is still checked or unchecked`() {
+            func name(_ value: WHATWG.DOM.Checkedness) -> String {
+                switch value {
+                case .checked: "checked"
+                case .unchecked: "unchecked"
+                }
+            }
+            #expect(name(.checked) == "checked")
+            #expect(name(.unchecked) == "unchecked")
+        }
     }
 }
