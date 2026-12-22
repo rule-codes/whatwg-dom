@@ -1,6 +1,6 @@
 extension WHATWG.DOM {
 
-    @frozen public struct Event: Hashable, Sendable {
+    @frozen public struct Event: Hashable {
 
         public let type: String
 
