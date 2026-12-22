@@ -4,6 +4,13 @@ Use this package when you need the names the WHATWG DOM Living Standard gives to
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main")`
+- `.product(name: "WHATWG DOM", package: "whatwg-dom")`
+
 ## Products
 
 - `WHATWG DOM` (library)
