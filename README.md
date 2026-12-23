@@ -10,10 +10,16 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main")`
 - `.product(name: "WHATWG DOM", package: "whatwg-dom")`
+- `.product(name: "WHATWG DOM Forest", package: "whatwg-dom")`, which needs `traits: ["Forest"]` on the `.package` line
 
 ## Products
 
 - `WHATWG DOM` (library)
+- `WHATWG DOM Forest` (library)
+
+## Traits
+
+- `Forest`
 
 ## Platforms
 

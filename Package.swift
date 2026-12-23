@@ -12,10 +12,16 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "WHATWG DOM", targets: ["WHATWG DOM"])
+        .library(name: "WHATWG DOM", targets: ["WHATWG DOM"]),
+        .library(name: "WHATWG DOM Forest", targets: ["WHATWG DOM Forest"]),
+    ],
+    traits: [
+        .trait(name: "Forest", description: "WHATWG DOM Forest: the node trees of the DOM Standard")
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/whatwg", branch: "main")
+        .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
+        .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
     targets: [
         .target(
@@ -24,10 +30,25 @@ let package = Package(
                 .product(name: "WHATWG", package: "whatwg")
             ]
         ),
+        .target(
+            name: "WHATWG DOM Forest",
+            dependencies: [
+                .target(name: "WHATWG DOM"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Forest"])),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["Forest"])),
+            ]
+        ),
         .testTarget(
             name: "WHATWG DOM Tests",
             dependencies: [
                 .target(name: "WHATWG DOM")
+            ]
+        ),
+        .testTarget(
+            name: "WHATWG DOM Forest Tests",
+            dependencies: [
+                .target(name: "WHATWG DOM"),
+                .target(name: "WHATWG DOM Forest"),
             ]
         ),
     ],
