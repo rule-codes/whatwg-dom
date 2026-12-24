@@ -6,7 +6,12 @@
         }
 
         func holds(_ sequence: String) -> Bool {
-            utf8.contains(sequence.utf8)
+            var rest = utf8[...]
+            while !rest.starts(with: sequence.utf8) {
+                guard !rest.isEmpty else { return false }
+                rest.removeFirst()
+            }
+            return true
         }
 
         func excludes(_ forbidden: String) -> Bool {

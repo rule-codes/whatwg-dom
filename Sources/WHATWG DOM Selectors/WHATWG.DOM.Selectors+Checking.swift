@@ -13,83 +13,120 @@
         ]
 
         static func checked(_ list: W3C.CSS.Selector.List) throws(Error) -> W3C.CSS.Selector.List {
-            var selectors: [W3C.CSS.Selector] = []
-            selectors.reserveCapacity(list.selectors.count)
-            for selector in list.selectors { selectors.append(try checked(selector)) }
+            guard let selectors = try rewritten(list.selectors) else { return list }
             return W3C.CSS.Selector.List(selectors)
         }
 
-        private static func checked(_ selector: W3C.CSS.Selector) throws(Error) -> W3C.CSS.Selector {
-            var selector = selector
-            selector.head = try checked(selector.head)
-            for index in selector.tail.indices {
-                selector.tail[index].compound = try checked(selector.tail[index].compound)
+        private static func rewritten(
+            _ selectors: [W3C.CSS.Selector]
+        ) throws(Error) -> [W3C.CSS.Selector]? {
+            var result = selectors
+            var isChanged = false
+            for (index, selector) in selectors.enumerated() {
+                guard let new = try rewritten(selector) else { continue }
+                result[index] = new
+                isChanged = true
             }
-            return selector
+            return isChanged ? result : nil
         }
 
-        private static func checked(
+        private static func forgiven(_ selectors: [W3C.CSS.Selector]) -> [W3C.CSS.Selector]? {
+            var result = selectors
+            var end = 0
+            var isChanged = false
+            for (index, selector) in selectors.enumerated() {
+                do throws(Error) {
+                    let new = try rewritten(selector)
+                    if new != nil || end != index {
+                        result[end] = new ?? selector
+                        isChanged = true
+                    }
+                    end += 1
+                } catch {}
+            }
+            if end < result.count {
+                result.removeSubrange(end...)
+                isChanged = true
+            }
+            return isChanged ? result : nil
+        }
+
+        private static func rewritten(
+            _ selector: W3C.CSS.Selector
+        ) throws(Error) -> W3C.CSS.Selector? {
+            var result = selector
+            var isChanged = false
+            if let head = try rewritten(selector.head) {
+                result.head = head
+                isChanged = true
+            }
+            for index in selector.tail.indices {
+                guard let compound = try rewritten(selector.tail[index].compound) else { continue }
+                result.tail[index].compound = compound
+                isChanged = true
+            }
+            return isChanged ? result : nil
+        }
+
+        private static func rewritten(
             _ compound: W3C.CSS.Selector.Compound
-        ) throws(Error) -> W3C.CSS.Selector.Compound {
-            var parts: [W3C.CSS.Selector.Simple] = []
-            parts.reserveCapacity(compound.parts.count)
-            for part in compound.parts {
+        ) throws(Error) -> W3C.CSS.Selector.Compound? {
+            var parts = compound.parts
+            var isChanged = false
+            for (index, part) in compound.parts.enumerated() {
                 switch part {
                 case .type(let type): try check(type.namespace)
                 case .namespacedUniversal(let namespace): try check(namespace)
                 case .attribute(let attribute): try check(attribute.namespace)
 
                 case .pseudoClass(let pseudo):
-                    parts.append(.pseudoClass(try checked(pseudo)))
-                    continue
+                    guard let new = try rewritten(pseudo) else { continue }
+                    parts[index] = .pseudoClass(new)
+                    isChanged = true
 
                 case .universal, .nesting, .class, .id, .pseudoElement: break
                 }
-                parts.append(part)
             }
-            return W3C.CSS.Selector.Compound(parts)
+            return isChanged ? W3C.CSS.Selector.Compound(parts) : nil
         }
 
         private static func check(_ namespace: W3C.CSS.Selector.Namespace?) throws(Error) {
             if case .prefix(let prefix) = namespace { throw .undeclared(prefix: prefix) }
         }
 
-        private static func checked(
+        private static func rewritten(
             _ pseudo: W3C.CSS.Selector.Pseudo.Class
-        ) throws(Error) -> W3C.CSS.Selector.Pseudo.Class {
+        ) throws(Error) -> W3C.CSS.Selector.Pseudo.Class? {
             let name = pseudo.name
             switch (name, pseudo.argument) {
             case ("root", nil), ("empty", nil), ("scope", nil), ("first-child", nil), ("last-child", nil),
                 ("only-child", nil), ("first-of-type", nil), ("last-of-type", nil), ("only-of-type", nil),
                 ("any-link", nil), ("link", nil), ("lang", .identifiers), ("nth-of-type", .nth(_, of: nil)),
                 ("nth-last-of-type", .nth(_, of: nil)):
-                return pseudo
+                return nil
 
             case ("is", .selectors(let list)), ("where", .selectors(let list)):
-                var kept: [W3C.CSS.Selector] = []
-                kept.reserveCapacity(list.selectors.count)
-                for selector in list.selectors {
-                    do throws(Error) { kept.append(try checked(selector)) } catch {}
-                }
-                return .init(name, .selectors(W3C.CSS.Selector.List(kept)))
+                return forgiven(list.selectors).map { .init(name, .selectors(W3C.CSS.Selector.List($0))) }
 
             case ("not", .selectors(let list)):
-                return .init(name, .selectors(try checked(list)))
+                return try rewritten(list.selectors).map { .init(name, .selectors(W3C.CSS.Selector.List($0))) }
 
             case ("nth-child", .nth(let nth, of: let list)), ("nth-last-child", .nth(let nth, of: let list)):
-                guard let list else { return pseudo }
-                return .init(name, .nth(nth, of: try checked(list)))
+                guard let list, let selectors = try rewritten(list.selectors) else { return nil }
+                return .init(name, .nth(nth, of: W3C.CSS.Selector.List(selectors)))
 
             case ("has", .relative(let relatives)):
-                var kept: [W3C.CSS.Selector.Relative] = []
-                kept.reserveCapacity(relatives.count)
-                for relative in relatives {
-                    kept.append(.init(relative.combinator, try checked(relative.selector)))
+                var result = relatives
+                var isChanged = false
+                for (index, relative) in relatives.enumerated() {
+                    guard let selector = try rewritten(relative.selector) else { continue }
+                    result[index] = .init(relative.combinator, selector)
+                    isChanged = true
                 }
-                return .init(name, .relative(kept))
+                return isChanged ? .init(name, .relative(result)) : nil
 
             case (_, nil) where live.contains(name):
-                return pseudo
+                return nil
 
             default:
                 throw .unsupported(pseudoClass: name)
