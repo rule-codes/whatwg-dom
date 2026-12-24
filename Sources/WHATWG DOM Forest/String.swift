@@ -2,7 +2,8 @@
     extension String {
 
         func isIdentical(to other: String) -> Bool {
-            utf8.elementsEqual(other.utf8)
+            isTriviallyIdentical(to: other)
+                || (utf8.count == other.utf8.count && utf8.elementsEqual(other.utf8))
         }
 
         func holds(_ sequence: String) -> Bool {
