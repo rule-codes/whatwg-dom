@@ -1,4 +1,4 @@
-#if Forest
+#if Forest || Selectors
     import W3C_XML
     public import WHATWG_DOM
 

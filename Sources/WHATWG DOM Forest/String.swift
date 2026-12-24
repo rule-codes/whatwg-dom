@@ -1,4 +1,4 @@
-#if Forest
+#if Forest || Selectors
     extension String {
 
         func isIdentical(to other: String) -> Bool {

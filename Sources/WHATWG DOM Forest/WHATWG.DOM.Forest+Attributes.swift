@@ -1,4 +1,4 @@
-#if Forest
+#if Forest || Selectors
     import ASCII
     public import WHATWG_DOM
 

@@ -1,4 +1,4 @@
-#if Forest
+#if Forest || Selectors
     public import WHATWG_DOM
 
     extension WHATWG.DOM.Forest {
