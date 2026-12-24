@@ -52,6 +52,18 @@
             #expect(throws: WHATWG.DOM.Error.invalidCharacter) { try forest.create(element: "1", in: document) }
         }
 
+        @Test func `an element can be made with its attributes`() {
+            var forest = WHATWG.DOM.Forest()
+            let document = forest.create(WHATWG.DOM.Document(.html))
+            let attributes = [
+                WHATWG.DOM.Attribute(WHATWG.DOM.Name(local: "id"), "a"),
+                WHATWG.DOM.Attribute(WHATWG.DOM.Name(local: "href", prefix: "xlink", namespace: .xlink), "#b"),
+            ]
+            let element = forest.create(WHATWG.DOM.Name(local: "use", namespace: .svg), attributes, in: document)
+            #expect(forest.attributes(of: element) == attributes)
+            #expect(forest.id(of: element) == "a")
+        }
+
         @Test func `a CDATA section is for XML documents and does not hold its own end`() throws {
             var forest = WHATWG.DOM.Forest()
             let html = forest.create(WHATWG.DOM.Document(.html))

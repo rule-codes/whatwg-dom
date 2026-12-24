@@ -16,8 +16,12 @@
             add(.fragment, in: self.document(of: document))
         }
 
-        public mutating func create(_ name: WHATWG.DOM.Name, in document: WHATWG.DOM.Node) -> WHATWG.DOM.Node {
-            add(.element(WHATWG.DOM.Element(name)), in: self.document(of: document))
+        public mutating func create(
+            _ name: WHATWG.DOM.Name,
+            _ attributes: [WHATWG.DOM.Attribute] = [],
+            in document: WHATWG.DOM.Node
+        ) -> WHATWG.DOM.Node {
+            add(.element(WHATWG.DOM.Element(name, attributes)), in: self.document(of: document))
         }
 
         public mutating func create(

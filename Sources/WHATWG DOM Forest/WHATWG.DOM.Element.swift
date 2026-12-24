@@ -8,9 +8,9 @@
             public let name: Name
             public internal(set) var attributes: [Attribute]
 
-            init(_ name: Name) {
+            init(_ name: Name, _ attributes: [Attribute]) {
                 self.name = name
-                self.attributes = []
+                self.attributes = attributes
             }
         }
     }
