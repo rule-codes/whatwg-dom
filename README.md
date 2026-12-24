@@ -36,3 +36,22 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.DOM` (enum)
 - `WHATWG.DOM.Checkedness` (enum)
 - `WHATWG.DOM.Event` (struct)
+
+### WHATWG_DOM_Forest
+
+- `WHATWG.DOM.Attribute` (struct)
+- `WHATWG.DOM.Doctype` (struct)
+- `WHATWG.DOM.Document` (struct)
+- `WHATWG.DOM.Document.Kind` (enum)
+- `WHATWG.DOM.Document.Mode` (enum)
+- `WHATWG.DOM.Element` (struct)
+- `WHATWG.DOM.Error` (enum)
+- `WHATWG.DOM.Forest` (struct)
+- `WHATWG.DOM.Forest.Walk` (struct)
+- `WHATWG.DOM.Instruction` (struct)
+- `WHATWG.DOM.Name` (struct)
+- `WHATWG.DOM.Namespace` (struct)
+- `WHATWG.DOM.Node` (struct)
+- `WHATWG.DOM.Node.Content` (enum)
+- `WHATWG.DOM.Subtree` (enum)
+- `WHATWG.DOM.Tokens` (struct)
