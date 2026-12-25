@@ -5,7 +5,7 @@
 
         public struct Node: Hashable, Sendable {
 
-            let index: UInt32
+            @usableFromInline let index: UInt32
 
             init(_ index: UInt32) {
                 self.index = index
