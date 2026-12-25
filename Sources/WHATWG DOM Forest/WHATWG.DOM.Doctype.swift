@@ -17,4 +17,12 @@
             }
         }
     }
+
+    extension WHATWG.DOM.Doctype: Hashable {
+
+        public static func == (left: Self, right: Self) -> Bool {
+            left.name.isIdentical(to: right.name) && left.publicID.isIdentical(to: right.publicID)
+                && left.systemID.isIdentical(to: right.systemID)
+        }
+    }
 #endif

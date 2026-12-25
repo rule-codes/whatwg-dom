@@ -31,4 +31,6 @@
             try self.init(list)
         }
     }
+
+    extension WHATWG.DOM.Selectors: Hashable {}
 #endif

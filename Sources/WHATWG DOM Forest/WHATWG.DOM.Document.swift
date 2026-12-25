@@ -14,4 +14,6 @@
             }
         }
     }
+
+    extension WHATWG.DOM.Document: Hashable {}
 #endif

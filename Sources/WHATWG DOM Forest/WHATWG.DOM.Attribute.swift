@@ -15,7 +15,7 @@
         }
     }
 
-    extension WHATWG.DOM.Attribute: Equatable {
+    extension WHATWG.DOM.Attribute: Hashable {
 
         public static func == (left: Self, right: Self) -> Bool {
             left.name == right.name && left.value.isIdentical(to: right.value)

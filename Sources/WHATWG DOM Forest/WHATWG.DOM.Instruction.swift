@@ -17,6 +17,13 @@
         }
     }
 
+    extension WHATWG.DOM.Instruction: Hashable {
+
+        public static func == (left: Self, right: Self) -> Bool {
+            left.target.isIdentical(to: right.target) && left.data.isIdentical(to: right.data)
+        }
+    }
+
     extension WHATWG.DOM.Instruction {
 
         private static func matches(

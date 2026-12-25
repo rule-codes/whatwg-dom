@@ -5,7 +5,7 @@
 
     extension WHATWG.DOM.Selectors {
 
-        public enum Error: Swift.Error, Equatable, Sendable {
+        public enum Error: Swift.Error, Hashable {
             case syntax(W3C.CSS.Selector.Error)
             case undeclared(prefix: String)
             case unsupported(pseudoClass: String)

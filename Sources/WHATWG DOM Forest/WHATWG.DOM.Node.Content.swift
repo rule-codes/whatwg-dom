@@ -15,6 +15,23 @@
         }
     }
 
+    extension WHATWG.DOM.Node.Content: Hashable {
+
+        public static func == (left: Self, right: Self) -> Bool {
+            switch (left, right) {
+            case (.document(let left), .document(let right)): left == right
+            case (.doctype(let left), .doctype(let right)): left == right
+            case (.fragment, .fragment): true
+            case (.element(let left), .element(let right)): left == right
+            case (.text(let left), .text(let right)): left.isIdentical(to: right)
+            case (.section(let left), .section(let right)): left.isIdentical(to: right)
+            case (.instruction(let left), .instruction(let right)): left == right
+            case (.comment(let left), .comment(let right)): left.isIdentical(to: right)
+            default: false
+            }
+        }
+    }
+
     extension WHATWG.DOM.Node.Content {
 
         var isDocument: Bool {

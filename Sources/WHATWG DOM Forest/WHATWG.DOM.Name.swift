@@ -84,7 +84,7 @@
         }
     }
 
-    extension WHATWG.DOM.Name: Equatable {
+    extension WHATWG.DOM.Name: Hashable {
 
         public static func == (left: Self, right: Self) -> Bool {
             guard left.matches(right.local, right.namespace) else { return false }

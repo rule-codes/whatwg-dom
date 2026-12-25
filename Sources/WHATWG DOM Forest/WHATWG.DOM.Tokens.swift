@@ -72,6 +72,13 @@
         }
     }
 
+    extension WHATWG.DOM.Tokens: Hashable {
+
+        public static func == (left: Self, right: Self) -> Bool {
+            left.elements.elementsEqual(right.elements) { $0.isIdentical(to: $1) }
+        }
+    }
+
     extension WHATWG.DOM.Tokens: CustomStringConvertible {
         public var description: String { elements.joined(separator: " ") }
     }
