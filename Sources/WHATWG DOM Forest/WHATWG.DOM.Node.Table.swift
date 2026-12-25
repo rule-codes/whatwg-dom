@@ -54,25 +54,25 @@
 
     extension WHATWG.DOM.Node.Table: Equatable where Value: Equatable {
 
-        public static func == (left: Self, right: Self) -> Bool {
-            left.count == right.count && left.entries.elementsEqual(right.entries) { $0 == $1 }
+        @inlinable public static func == (left: Self, right: Self) -> Bool {
+            guard left.occupied == right.occupied else { return false }
+            for place in left.values.indices {
+                guard let value = left.values[place] else { continue }
+                let other = left.first + place - right.first
+                guard right.values.indices.contains(other), right.values[other] == value else { return false }
+            }
+            return true
         }
     }
 
     extension WHATWG.DOM.Node.Table: Hashable where Value: Hashable {
 
-        public func hash(into hasher: inout Hasher) {
-            for (index, value) in entries {
-                hasher.combine(index)
+        @inlinable public func hash(into hasher: inout Hasher) {
+            for place in values.indices {
+                guard let value = values[place] else { continue }
+                hasher.combine(first + place)
                 hasher.combine(value)
             }
-        }
-    }
-
-    extension WHATWG.DOM.Node.Table {
-
-        private var entries: some Swift.Sequence<(Int, Value)> {
-            values.indices.lazy.compactMap { place in values[place].map { (first + place, $0) } }
         }
     }
 #endif
