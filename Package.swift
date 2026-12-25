@@ -24,7 +24,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
         .package(url: "https://github.com/rule-codes/w3c-css", branch: "main"),
@@ -33,7 +33,7 @@ let package = Package(
         .target(
             name: "WHATWG DOM",
             dependencies: [
-                .product(name: "WHATWG", package: "whatwg")
+                .product(name: "WHATWG", package: "whatwg-publications")
             ]
         ),
         .target(
